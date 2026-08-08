@@ -1,3 +1,4 @@
+import type { ImageKey } from '../assets/images'
 import type { ServiceId } from './services'
 
 export interface GalleryItem {
@@ -5,7 +6,8 @@ export interface GalleryItem {
   title: string
   location: string
   category: ServiceId
-  tone: 'green' | 'stone' | 'sage' | 'rust'
+  image: ImageKey
+  alt: string
 }
 
 export const galleryFilters: { id: 'all' | ServiceId; label: string }[] = [
@@ -22,55 +24,63 @@ export const galleryItems: GalleryItem[] = [
     title: 'Weekly Mowing Program',
     location: 'Harborview Residence',
     category: 'lawn-care',
-    tone: 'green',
+    image: 'trimmerAction',
+    alt: 'Crew member using a string trimmer along a lawn edge',
   },
   {
     id: 'g2',
     title: 'Paver Patio Install',
     location: 'Sandpiper Lane',
     category: 'hardscaping',
-    tone: 'stone',
+    image: 'pavedGardenPath',
+    alt: 'Newly installed paver garden path lined with ornamental grasses',
   },
   {
     id: 'g3',
     title: 'Drip Irrigation Retrofit',
     location: 'Coastline Business Park',
     category: 'irrigation',
-    tone: 'sage',
+    image: 'irrigationTrench',
+    alt: 'Crew digging a trench for an irrigation line install',
   },
   {
     id: 'g4',
     title: 'Retaining Wall Rebuild',
     location: 'Bluff Road Property',
     category: 'hardscaping',
-    tone: 'rust',
+    image: 'parkBoardwalk',
+    alt: 'Landscaped walkway with built hardscape features and plantings',
   },
   {
     id: 'g5',
     title: 'Fall Cleanup & Mulch',
     location: 'Cedar Grove HOA',
     category: 'cleanup',
-    tone: 'green',
+    image: 'hedgeTrimming',
+    alt: 'Crew member trimming a hedge with manual shears',
   },
   {
     id: 'g6',
     title: 'Fertilization Program',
     location: 'Marina District Office Park',
     category: 'lawn-care',
-    tone: 'sage',
+    image: 'waterfrontLawn',
+    alt: 'Lush, healthy green lawn along a waterfront paver walkway',
   },
   {
     id: 'g7',
     title: 'Sprinkler System Install',
     location: 'Oakhurst Family Home',
     category: 'irrigation',
-    tone: 'stone',
+    image: 'courtyardLandscape',
+    alt: 'Well-irrigated landscaped courtyard with healthy plantings',
   },
   {
     id: 'g8',
     title: 'Storm Debris Removal',
     location: 'Coastline Municipal Lot',
     category: 'cleanup',
-    tone: 'rust',
+    image: 'overgrownCleanup',
+    alt: 'Crew clearing overgrown brush and debris along a roadside',
   },
 ]

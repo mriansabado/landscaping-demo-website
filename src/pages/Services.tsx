@@ -1,21 +1,8 @@
 import { NavLink } from 'react-router-dom'
-import PlaceholderImage from '../components/PlaceholderImage'
+import { images } from '../assets/images'
+import Photo from '../components/Photo'
 import Reveal from '../components/Reveal'
 import { services } from '../data/services'
-
-const icons = {
-  'lawn-care': 'leaf',
-  hardscaping: 'wall',
-  irrigation: 'sprinkler',
-  cleanup: 'landscape',
-} as const
-
-const tones = {
-  'lawn-care': 'green',
-  hardscaping: 'stone',
-  irrigation: 'sage',
-  cleanup: 'sun',
-} as const
 
 const dotColors = {
   'lawn-care': 'bg-brand-green',
@@ -52,9 +39,9 @@ export default function Services() {
                   index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
                 }`}
               >
-                <PlaceholderImage
-                  tone={tones[service.id]}
-                  icon={icons[service.id]}
+                <Photo
+                  src={images[service.image]}
+                  alt={service.alt}
                   label={service.title}
                   className="aspect-[16/10] w-full"
                 />

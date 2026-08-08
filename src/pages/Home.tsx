@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import PlaceholderImage from '../components/PlaceholderImage'
+import { images } from '../assets/images'
+import Photo from '../components/Photo'
 import Reveal from '../components/Reveal'
 import { business, yearsInBusiness } from '../data/business'
 import { services } from '../data/services'
@@ -89,21 +90,21 @@ export default function Home() {
 
           <Reveal y={16}>
             <div className="grid grid-cols-2 gap-4">
-              <PlaceholderImage
-                tone="stone"
-                icon="leaf"
-                label="Before"
+              <Photo
+                src={images.overgrownCleanup}
+                alt="Crew clearing overgrown grass along a property line"
+                label="On the Job"
                 className="aspect-[4/5] w-full rotate-2"
               />
-              <PlaceholderImage
-                tone="sage"
-                icon="landscape"
-                label="After"
+              <Photo
+                src={images.luxuryHome}
+                alt="Manicured front yard with palm trees and paver driveway"
+                label="The Result"
                 className="aspect-[4/5] w-full -rotate-2"
               />
             </div>
             <p className="mt-4 text-center text-xs font-semibold uppercase tracking-wide text-brand-charcoal/50">
-              Recent yard renovation — Sandpiper Lane
+              The kind of work we do every week around Coastline County
             </p>
           </Reveal>
         </div>

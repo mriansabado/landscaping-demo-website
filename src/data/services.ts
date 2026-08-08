@@ -1,3 +1,5 @@
+import type { ImageKey } from '../assets/images'
+
 export type ServiceId = 'lawn-care' | 'hardscaping' | 'irrigation' | 'cleanup'
 
 export interface Service {
@@ -6,6 +8,8 @@ export interface Service {
   summary: string
   description: string
   bullets: string[]
+  image: ImageKey
+  alt: string
 }
 
 export const services: Service[] = [
@@ -21,6 +25,8 @@ export const services: Service[] = [
       'Aeration and overseeding',
       'Seasonal clean-up and winterization',
     ],
+    image: 'trimmerAction',
+    alt: 'Crew member using a string trimmer to edge a lawn',
   },
   {
     id: 'hardscaping',
@@ -34,6 +40,8 @@ export const services: Service[] = [
       'Walkways and driveway borders',
       'Fire pits and outdoor kitchens',
     ],
+    image: 'pavedGardenPath',
+    alt: 'Paver garden walkway bordered by ornamental grasses',
   },
   {
     id: 'irrigation',
@@ -47,6 +55,8 @@ export const services: Service[] = [
       'Spring start-up and fall winterization',
       'Smart controller upgrades',
     ],
+    image: 'irrigationTrench',
+    alt: 'Crew digging a trench in a lawn for an irrigation line',
   },
   {
     id: 'cleanup',
@@ -60,5 +70,7 @@ export const services: Service[] = [
       'Storm damage cleanup',
       'Vacant lot and construction cleanup',
     ],
+    image: 'hedgeTrimming',
+    alt: 'Crew member trimming an overgrown hedge with manual shears',
   },
 ]

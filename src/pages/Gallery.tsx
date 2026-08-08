@@ -1,16 +1,10 @@
 import { useMemo, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import PlaceholderImage from '../components/PlaceholderImage'
+import { images } from '../assets/images'
+import Photo from '../components/Photo'
 import Reveal from '../components/Reveal'
 import { galleryFilters, galleryItems } from '../data/gallery'
 import { services } from '../data/services'
-
-const iconByCategory = {
-  'lawn-care': 'leaf',
-  hardscaping: 'wall',
-  irrigation: 'sprinkler',
-  cleanup: 'landscape',
-} as const
 
 const labelByCategory = Object.fromEntries(
   services.map((s) => [s.id, s.title]),
@@ -82,9 +76,9 @@ export default function Gallery() {
               key={item.id}
               className="overflow-hidden rounded-3xl border-2 border-brand-charcoal/10 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
             >
-              <PlaceholderImage
-                tone={item.tone}
-                icon={iconByCategory[item.category]}
+              <Photo
+                src={images[item.image]}
+                alt={item.alt}
                 rounded={false}
                 className="aspect-[4/3] w-full"
               />
