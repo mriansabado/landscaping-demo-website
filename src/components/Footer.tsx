@@ -4,17 +4,17 @@ import { services } from '../data/services'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-brand-charcoal/15 bg-brand-charcoal text-brand-offwhite">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-4">
+    <footer className="rounded-t-[2.5rem] bg-brand-charcoal text-brand-offwhite">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center border border-brand-offwhite/40 bg-brand-green">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 rotate-6 items-center justify-center rounded-xl bg-brand-green">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 4c4 2 6.5 5 6.5 9a6.5 6.5 0 0 1-13 0c0-1.5.5-3 1.5-4.5" />
                 <path d="M12 8v11" />
               </svg>
             </span>
-            <span className="font-semibold tracking-tight">Coastline Landscaping</span>
+            <span className="font-display text-lg font-bold tracking-tight">Coastline Landscaping</span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-brand-offwhite/70">
             Licensed and insured landscaping contractor serving residential and
@@ -23,13 +23,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-brand-sage">
+          <h3 className="font-display text-sm font-bold text-brand-lime">
             Services
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-brand-offwhite/80">
             {services.map((s) => (
               <li key={s.id}>
-                <NavLink to="/services" className="hover:text-brand-offwhite">
+                <NavLink to="/services" className="hover:text-brand-sun">
                   {s.title}
                 </NavLink>
               </li>
@@ -38,22 +38,22 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-brand-sage">
+          <h3 className="font-display text-sm font-bold text-brand-lime">
             Company
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-brand-offwhite/80">
             <li>
-              <NavLink to="/" className="hover:text-brand-offwhite">
+              <NavLink to="/" className="hover:text-brand-sun">
                 Home
               </NavLink>
             </li>
             <li>
-              <NavLink to="/work" className="hover:text-brand-offwhite">
+              <NavLink to="/work" className="hover:text-brand-sun">
                 Recent Work
               </NavLink>
             </li>
             <li>
-              <NavLink to="/quote" className="hover:text-brand-offwhite">
+              <NavLink to="/quote" className="hover:text-brand-sun">
                 Get a Quote
               </NavLink>
             </li>
@@ -61,17 +61,17 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-brand-sage">
+          <h3 className="font-display text-sm font-bold text-brand-lime">
             Contact
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-brand-offwhite/80">
             <li>
-              <a href={business.phoneHref} className="hover:text-brand-offwhite">
+              <a href={business.phoneHref} className="hover:text-brand-sun">
                 {business.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${business.email}`} className="hover:text-brand-offwhite">
+              <a href={`mailto:${business.email}`} className="hover:text-brand-sun">
                 {business.email}
               </a>
             </li>

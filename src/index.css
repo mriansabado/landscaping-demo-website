@@ -2,16 +2,24 @@
 
 @theme {
   --font-sans: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Baloo 2", "Work Sans", "Helvetica Neue", Arial, sans-serif;
 
-  --color-brand-green: #3e5641;
-  --color-brand-green-dark: #2c3e30;
-  --color-brand-rust: #a24936;
-  --color-brand-orange: #d36135;
-  --color-brand-charcoal: #282b28;
+  --color-brand-green: #2fae5a;
+  --color-brand-green-dark: #1f7f41;
+  --color-brand-lime: #c8e654;
+  --color-brand-coral: #ff6b57;
+  --color-brand-coral-dark: #e8492f;
+  --color-brand-sun: #ffc32b;
+  --color-brand-sky: #2fc4d9;
+  --color-brand-pink: #ff6fa0;
+  --color-brand-charcoal: #26261f;
   --color-brand-sage: #83bca9;
-  --color-brand-offwhite: #f5f2ec;
+  --color-brand-offwhite: #fdf8ec;
   --color-brand-stone: #d9d5cc;
   --color-brand-stone-dark: #b9b4a8;
+
+  /* legacy alias kept so any un-migrated `brand-rust` usage stays coral, not gray */
+  --color-brand-rust: #ff6b57;
 }
 
 html {
@@ -22,4 +30,9 @@ body {
   background-color: var(--color-brand-offwhite);
   color: var(--color-brand-charcoal);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-brand-sun);
+  color: var(--color-brand-charcoal);
 }

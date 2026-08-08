@@ -1,16 +1,19 @@
 interface PlaceholderImageProps {
   label?: string
-  tone?: 'green' | 'stone' | 'sage' | 'rust' | 'charcoal'
+  tone?: 'green' | 'stone' | 'sage' | 'rust' | 'charcoal' | 'sky' | 'sun'
   className?: string
   icon?: 'landscape' | 'wall' | 'sprinkler' | 'leaf'
+  rounded?: boolean
 }
 
 const toneClasses: Record<string, string> = {
-  green: 'bg-brand-green text-brand-offwhite',
-  stone: 'bg-brand-stone text-brand-charcoal',
-  sage: 'bg-brand-sage text-brand-charcoal',
-  rust: 'bg-brand-rust text-brand-offwhite',
-  charcoal: 'bg-brand-charcoal text-brand-offwhite',
+  green: 'bg-gradient-to-br from-brand-green to-brand-green-dark text-brand-offwhite',
+  stone: 'bg-gradient-to-br from-brand-coral to-brand-coral-dark text-brand-offwhite',
+  sage: 'bg-gradient-to-br from-brand-sky to-brand-green text-brand-offwhite',
+  rust: 'bg-gradient-to-br from-brand-coral to-brand-pink text-brand-offwhite',
+  sky: 'bg-gradient-to-br from-brand-sky to-brand-green-dark text-brand-offwhite',
+  sun: 'bg-gradient-to-br from-brand-sun to-brand-coral text-brand-charcoal',
+  charcoal: 'bg-gradient-to-br from-brand-charcoal to-brand-green-dark text-brand-offwhite',
 }
 
 function Icon({ icon }: { icon: NonNullable<PlaceholderImageProps['icon']> }) {
@@ -67,21 +70,25 @@ export default function PlaceholderImage({
   tone = 'stone',
   className = '',
   icon = 'landscape',
+  rounded = true,
 }: PlaceholderImageProps) {
   return (
     <div
-      className={`relative flex flex-col items-center justify-center overflow-hidden border border-brand-charcoal/10 ${toneClasses[tone]} ${className}`}
+      className={`relative flex flex-col items-center justify-center overflow-hidden shadow-lg shadow-brand-charcoal/10 ${rounded ? 'rounded-[2rem]' : ''} ${toneClasses[tone]} ${className}`}
     >
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 opacity-[0.12]"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(45deg, currentColor 0, currentColor 1px, transparent 1px, transparent 14px)',
+            'radial-gradient(currentColor 2px, transparent 2px)',
+          backgroundSize: '18px 18px',
         }}
       />
-      <Icon icon={icon} />
+      <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
+        <Icon icon={icon} />
+      </div>
       {label ? (
-        <span className="relative mt-3 px-4 text-center text-xs font-medium uppercase tracking-wide opacity-80">
+        <span className="relative mt-3 rounded-full bg-white/15 px-4 py-1 text-center text-xs font-bold uppercase tracking-wide">
           {label}
         </span>
       ) : null}

@@ -48,11 +48,11 @@ export default function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-charcoal/10 bg-brand-offwhite">
-      <div className="hidden border-b border-brand-charcoal/10 bg-brand-green text-brand-offwhite md:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-1.5 text-xs">
+    <header className="sticky top-0 z-40 bg-brand-offwhite/95 backdrop-blur-sm">
+      <div className="hidden bg-gradient-to-r from-brand-green via-brand-sky to-brand-green text-brand-offwhite md:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-1.5 text-xs font-medium">
           <span className="tracking-wide">
-            Licensed &amp; Insured · Serving Coastline County since {business.founded}
+            🌿 Licensed &amp; Insured · Serving Coastline County since {business.founded}
           </span>
           <a href={`mailto:${business.email}`} className="tracking-wide hover:underline">
             {business.email}
@@ -61,34 +61,34 @@ export default function Header() {
       </div>
 
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <NavLink to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center border border-brand-charcoal bg-brand-green text-brand-offwhite">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <NavLink to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <span className="flex h-11 w-11 -rotate-6 items-center justify-center rounded-2xl bg-brand-green text-brand-offwhite shadow-md shadow-brand-green/30">
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 4c4 2 6.5 5 6.5 9a6.5 6.5 0 0 1-13 0c0-1.5.5-3 1.5-4.5" />
               <path d="M12 8v11" />
             </svg>
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-semibold tracking-tight text-brand-charcoal">
+            <span className="font-display text-lg font-bold tracking-tight text-brand-charcoal">
               Coastline
             </span>
-            <span className="text-xs uppercase tracking-[0.18em] text-brand-green">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-coral">
               Landscaping
             </span>
           </span>
         </NavLink>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `text-sm font-medium tracking-wide transition-colors ${
+                `rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-colors ${
                   isActive
-                    ? 'text-brand-green border-b-2 border-brand-rust pb-1'
-                    : 'text-brand-charcoal/80 hover:text-brand-green pb-1'
+                    ? 'bg-brand-green/10 text-brand-green-dark'
+                    : 'text-brand-charcoal/70 hover:bg-brand-sun/20 hover:text-brand-charcoal'
                 }`
               }
             >
@@ -107,7 +107,7 @@ export default function Header() {
           </a>
           <NavLink
             to="/quote"
-            className="border border-brand-green bg-brand-green px-4 py-2 text-sm font-semibold text-brand-offwhite transition-colors hover:bg-brand-green-dark"
+            className="rounded-full bg-brand-coral px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-brand-coral/30 transition-transform hover:-translate-y-0.5 hover:bg-brand-coral-dark"
           >
             Get a Quote
           </NavLink>
@@ -121,7 +121,7 @@ export default function Header() {
           <button
             type="button"
             aria-label="Toggle menu"
-            className="border border-brand-charcoal/20 p-2 text-brand-charcoal"
+            className="rounded-full bg-brand-green/10 p-2 text-brand-green-dark"
             onClick={() => setOpen((v) => !v)}
           >
             <MenuIcon open={open} />
@@ -130,8 +130,8 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-brand-charcoal/10 bg-brand-offwhite px-6 py-4 md:hidden">
-          <nav className="flex flex-col gap-4">
+        <div className="rounded-b-3xl border-t border-brand-charcoal/10 bg-brand-offwhite px-6 py-4 shadow-lg md:hidden">
+          <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -139,7 +139,7 @@ export default function Header() {
                 end={item.to === '/'}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `text-base font-medium ${isActive ? 'text-brand-green' : 'text-brand-charcoal/80'}`
+                  `rounded-xl px-3 py-2.5 text-base font-semibold ${isActive ? 'bg-brand-green/10 text-brand-green-dark' : 'text-brand-charcoal/80'}`
                 }
               >
                 {item.label}
@@ -147,7 +147,7 @@ export default function Header() {
             ))}
             <a
               href={business.phoneHref}
-              className="mt-2 flex items-center gap-2 text-base font-semibold text-brand-charcoal"
+              className="mt-2 flex items-center gap-2 px-3 text-base font-semibold text-brand-charcoal"
             >
               <PhoneIcon />
               {business.phone}
